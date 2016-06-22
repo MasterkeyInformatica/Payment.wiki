@@ -1,6 +1,3 @@
-O Arquivo de Configuração
-=========================
-
 O arquivo de configuração do projeto é o `pagseguro.php` e está localizado no diretório `config`. Este arquivo possui as configurações necessárias para o bom funcionamento do projeto. o arquivo retorna um array e é apresentado da seguinte forma:
 
 ```php
