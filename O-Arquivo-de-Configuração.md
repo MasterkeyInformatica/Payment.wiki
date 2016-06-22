@@ -53,3 +53,5 @@ return [
 ```
 
 É válido lembrar que, o e-mail cadastrado é sempre o mesmo nas credenciais, mas o token gerado para a API em produção e em sandbox são diferentes.
+
+Para projetos não Laravel, copie este arquivo para um local seguro, pois, se a versão deste sistema mudar, você poderá perder suas configurações atuais
