@@ -158,7 +158,7 @@ Caso a requisição seja realizada com sucesso, a API do PagSeguro Retornará o 
             "address" => [
                 "street"     => "Endereço"
                 "number"     => "Número"
-                "complement" => null
+                "complement" => "Complemento residencial"
                 "district"   => "Bairro"
                 "city"       => "Cidade"
                 "state"      => "MG"
@@ -171,3 +171,14 @@ Caso a requisição seja realizada com sucesso, a API do PagSeguro Retornará o 
     ]
 ];
 ```
+Para mais informações, consulte o manual na página 28
+
+Caso a API retorne um erro, os erros são automaticamente convertidos para português, facilitando a troca de informações com o usuário. Os erros são apresentados em um array, como por exemplo:
+```php
+[
+    0 => 'O nome do cliente é inválido',
+    1 => 'O CEP do cliente é obrigatório'
+]
+```
+
+Para mais informações sobre os erros, consulte o manual da API na página 40.
