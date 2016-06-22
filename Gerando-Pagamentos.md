@@ -19,12 +19,60 @@ $params = [
     "shippingAddressCountry"    => "BRA",
     'senderHash'                => 'Sender HASH', // Verificar no tópico abaixo
     'currency'                  => 'BRL',
-    'shippingType'              =>  3, //Tipo de frete 1 – PAC, 2 – SEDEX, 3 - Desconhecido
-    'shippingCost'              =>  'Valor do frete', // Decimal, com duas casas decimais separadas por ponto (ex 1234.56) maior que 0.00 e menor ou igual a 9999999.00;
-    'itemId1'                   =>  'ID ou SKU do seu produto',
-    'itemDescription1'          =>  'Descrição do produto',
-    'itemAmount1'               =>  'Preço do produto', //Decimal com duas casas decimais separadas por ponto (ex1234.56) maior que 0.00 e menor ou igual a 9999999.00;
-    'itemQuantity1'             =>  'Qty do produto' // Um número inteiro maior ou igual a 1 e menor ou igual a 999
+    'shippingType'              => 3, //Tipo de frete 1 – PAC, 2 – SEDEX, 3 - Desconhecido
+    'shippingCost'              => 'Valor do frete', // Decimal, com duas casas decimais separadas por ponto (ex 1234.56) maior que 0.00 e menor ou igual a 9999999.00;
+    'itemId1'                   => 'ID ou SKU do seu produto',
+    'itemDescription1'          => 'Descrição do produto',
+    'itemAmount1'               => 'Preço do produto', //Decimal com duas casas decimais separadas por ponto (ex1234.56) maior que 0.00 e menor ou igual a 9999999.00;
+    'itemQuantity1'             => 'Qty do produto' // Um número inteiro maior ou igual a 1 e menor ou igual a 999
+];
+
+//Requisitando a API.
+$pagSeguroReturn = PagSeguro::doPayment($params);
+```
+
+### Requisição de Pagamentos com Cartão de Crédito
+```php
+$params = [
+    'paymentMethod'                 => 'creditCard',
+    'currency'                      => 'BRL', //Padrão, já que o PagSeguro só aceita REAL
+    'senderName'                    => 'nome do cliente',
+    'senderCPF'                     => 'CPF do cliente sem traço ou ponto',
+    'senderAreaCode'                => 'DDD do telefone do cliente',
+    'senderPhone'                   => 'Telefone do Cliente',
+    'senderEmail'                   => 'email do cliente',
+    'senderHash'                    => 'sender hash', // Verificar no tópico abaixo
+    'shippingAddressPostalCode'     => 'CEP do endereço de entrega',
+    'shippingAddressStreet'         => 'Rua do endereço de entrega',
+    'shippingAddressNumber'         => 'Número do endereço de entrega',
+    'shippingAddressComplement'     => 'Complemento do endereço de entrega',
+    'shippingAddressDistrict'       => 'Bairro do endereço de entrega',
+    'shippingAddressCity'           => 'Cidade do endereço de entrega',
+    'shippingAddressState'          => 'Estado do endereço de entrega', // Ex: SP
+    'shippingAddressCountry'        => 'BRA', //Padrão
+    'shippingType'                  => 3, //Tipo de frete 1 – PAC, 2 – SEDEX, 3 - Desconhecido
+    'shippingCost'                  => 'Valor do frete',
+    'creditCardToken'               => 'Token do cartão de crédito', //Consulte e página 10 do manual de integração;
+    'installmentQuantity'           => 'Nº de parcelas',
+    'installmentValue'              => 'Valor de cada parcela',
+    'noInterestInstallmentQuantity' => 5,//Valor setado no metodo getInstallments se alterar aqui tem que alterar lá e vice versa. Consultar a página 11 do manual para detalhes.
+    'creditCardHolderName'          => 'Nome do cartão de crédito',
+    'creditCardHolderCPF'           => 'CPF do titular do cartão', //Sem pontos ou traços;
+    'creditCardHolderBirthDate'     => 'Data de nascimento do titular do cartão', //No formato 99/99/9999
+    'creditCardHolderAreaCode'      => 'DDD do telefone do titular',
+    'creditCardHolderPhone'         => 'Telefone do titular',
+    'billingAddressStreet'          => 'Rua do endereço de COBRANÇA',
+    'billingAddressNumber'          => 'Número do endereço de COBRANÇA',
+    'billingAddressComplement'      => 'Complemento do endereço de COBRANÇA',
+    'billingAddressDistrict'        => 'Bairro do endereço de COBRANÇA',
+    'billingAddressPostalCode'      => 'CEP do endereço de COBRANÇA',
+    'billingAddressCity'            => 'Cidade do endereço de COBRANÇA',
+    'billingAddressState'           => 'Estado do endereço de COBRANÇA', // Ex: SP
+    'billingAddressCountry'         => 'BRA',
+    'itemId1'                       => 'ID ou SKU do seu produto',
+    'itemDescription1'              => 'Descrição do produto',
+    'itemAmount1'                   => 'Preço do produto', //Decimal com duas casas decimais separadas por ponto (ex1234.56) maior que 0.00 e menor ou igual a 9999999.00;
+    'itemQuantity1'                 => 'Qty do produto' // Um número inteiro maior ou igual a 1 e menor ou igual a 999
 ];
 
 //Requisitando a API.
