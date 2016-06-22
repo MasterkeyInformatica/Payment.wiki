@@ -1,6 +1,3 @@
-Adicionando ao Projeto
-----------------------
-
 Para adicionar ao seu projeto, faça o download do Zip ou utilize o composer:
 ```sh
 $ composer require masterkey/payment
