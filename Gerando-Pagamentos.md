@@ -1,5 +1,17 @@
 Para esta biblioteca, somente os tipos Boleto e Cartão de Crédito estão disponíveis
 
+Sender Hash
+-----------
+O Sender Hash é gerado pela API do PagSeguro. A busca do hash, de acordo com a documentação oficial, não deve ser feita no evento `onload` ou no `$(document).ready()` pois depende de outros fatores. O ideal seria no click de um botão, por exemplo.
+
+```javascript
+$(function(){
+    $('#botao').on('click', function() {
+        console.log(PagSeguroDirectPayment.getSenderHash());
+    });
+});
+```
+
 ### Requisição de Pagamento com Boleto Bancário
 ```php
 $params = [
@@ -17,7 +29,7 @@ $params = [
     'shippingAddressCity'       => 'Cidade do endereço de entrega',
     'shippingAddressState'      => 'Estado do endereço de entrega, exemplo : SP',
     "shippingAddressCountry"    => "BRA",
-    'senderHash'                => 'Sender HASH', // Verificar no tópico abaixo
+    'senderHash'                => 'Sender HASH',
     'currency'                  => 'BRL',
     'shippingType'              => 3, //Tipo de frete 1 – PAC, 2 – SEDEX, 3 - Desconhecido
     'shippingCost'              => 'Valor do frete', // Decimal, com duas casas decimais separadas por ponto (ex 1234.56) maior que 0.00 e menor ou igual a 9999999.00;
@@ -27,8 +39,12 @@ $params = [
     'itemQuantity1'             => 'Qty do produto' // Um número inteiro maior ou igual a 1 e menor ou igual a 999
 ];
 
-//Requisitando a API.
+//Requisitando a API. - Laravel
 $pagSeguroReturn = PagSeguro::doPayment($params);
+
+//Requisitando a API. - Outros
+$pagseguro       = new PagSeguro($config);
+$pagseguroReturn = $pagseguro->doPayment($params);
 ```
 
 ### Requisição de Pagamentos com Cartão de Crédito
@@ -41,7 +57,7 @@ $params = [
     'senderAreaCode'                => 'DDD do telefone do cliente',
     'senderPhone'                   => 'Telefone do Cliente',
     'senderEmail'                   => 'email do cliente',
-    'senderHash'                    => 'sender hash', // Verificar no tópico abaixo
+    'senderHash'                    => 'sender hash',
     'shippingAddressPostalCode'     => 'CEP do endereço de entrega',
     'shippingAddressStreet'         => 'Rua do endereço de entrega',
     'shippingAddressNumber'         => 'Número do endereço de entrega',
@@ -75,8 +91,12 @@ $params = [
     'itemQuantity1'                 => 'Qty do produto' // Um número inteiro maior ou igual a 1 e menor ou igual a 999
 ];
 
-//Requisitando a API.
+//Requisitando a API. - Laravel
 $pagSeguroReturn = PagSeguro::doPayment($params);
+
+//Requisitando a API. - Outros
+$pagseguro       = new PagSeguro($config);
+$pagseguroReturn = $pagseguro->doPayment($params);
 ```
 
 para os dois exemplos, tinhamos apenas um produto. Caso necessite de mais de um produto, deve ser feito da seguinte maneira:
@@ -91,6 +111,63 @@ $params = [
     'itemDescription3' => 'Descrição do produto',
     'itemAmount3'      => 'Preço do produto',
     'itemQuantity3'    => 'Qtde do produto'
+];
+```
 
+Resposta da API
+---------------
+Caso a requisição seja realizada com sucesso, a API do PagSeguro Retornará o seguinte:
+
+```php
+[
+    "transaction" => [
+        "date"             => "Data da criação da transação",
+        "code"             => "Código único da transação",
+        "type"             => "tipo de transação",
+        "status"           => "Status da transação",
+        "lastEventDate"    => "Data do último evento",
+        "paymentMethod"    => [
+            "type" => "Tipo de método de pagamento",
+            "code" => "Código identificador do maio de pagamento"
+        ],
+        "paymentLink"      => "Link para pagamento (no caso do boleto)",
+        "grossAmount"      => "Valor do pagamento",
+        "discountAmount"   => "Valor de disconto",
+        "feeAmount"        => "Taxas cobradas",
+        "netAmount"        => "Valor da transação",
+        "extraAmount"      => "Valor extra",
+        "installmentCount" => "Número de parcelas",
+        "itemCount"        => "Itens da Transação",
+        "items"            => [
+            "item" => [
+                "id"          => "ID ou SKU do produto",
+                "description" => "Descrição do produto",
+                "quantity"    => "quantidade",
+                "amount"      => "valor",
+            ]
+        ],
+        "sender"           => [
+            "name"  => "Nome do cliente",
+            "email" => "email do cliente",
+            "phone" => [
+                "areaCode" => "Cod de área",
+                "number"   => "telefone do cliente",
+            ]
+        ],
+        "shipping"         => [
+            "address" => [
+                "street"     => "Endereço"
+                "number"     => "Número"
+                "complement" => null
+                "district"   => "Bairro"
+                "city"       => "Cidade"
+                "state"      => "MG"
+                "country"    => "BRA"
+                "postalCode" => "CEP"
+            ],
+            "type"    => "Tipo de frete",
+            "cost"    => "Valor do frete"
+        ],
+    ]
 ];
 ```
