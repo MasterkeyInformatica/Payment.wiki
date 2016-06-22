@@ -5,8 +5,8 @@ O arquivo de configuração do projeto é o `pagseguro.php` e está localizado n
 
 ```php
 return [
-  // Indica se o sistema estará rodando em modo de sandbox ou modo de produção
-  'sandbox'   =>  true,
+    // Indica se o sistema estará rodando em modo de sandbox ou modo de produção
+    'sandbox'   =>  true,
 
     /*
      |--------------------------------------------------------------------------
