@@ -1,0 +1,1 @@
+Bem vindo ao Wiki do sistema Masterkey Payment
