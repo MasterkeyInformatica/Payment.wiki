@@ -78,3 +78,19 @@ $params = [
 //Requisitando a API.
 $pagSeguroReturn = PagSeguro::doPayment($params);
 ```
+
+para os dois exemplos, tinhamos apenas um produto. Caso necessite de mais de um produto, deve ser feito da seguinte maneira:
+```php
+$params = [
+    'itemId2'          => 'ID ou SKU do seu produto',
+    'itemDescription2' => 'Descrição do produto',
+    'itemAmount2'      => 'Preço do produto', //Decimal com duas casas decimais separadas por ponto
+    'itemQuantity2'    => 'Qtde do produto'
+
+    'itemId3'          => 'ID ou SKU do seu produto',
+    'itemDescription3' => 'Descrição do produto',
+    'itemAmount3'      => 'Preço do produto', //Decimal com duas casas decimais separadas por ponto
+    'itemQuantity3'    => 'Qtde do produto'
+
+];
+```
