@@ -12,6 +12,16 @@ $(function(){
 });
 ```
 
+Notification URL
+----------------
+Em ambos os casos, é necessário adicionar no array que contém os dados para geração do pagamento, a sua url de notificação, para que o PagSeguro possa enviar para o seu sistema, a chave de consulta para verificação do status da transação.
+
+```php
+$params['notificationURL'] = 'http://www.meusite.com.br/pagseguro';
+```
+
+De acordo com a API do PagSeguro, procure utilizar portas comums, como a porta padrão do apache. URLs como `http://www.meusite.com:81/pagseguro` não aceitas para o envio de notificações
+
 ### Requisição de Pagamento com Boleto Bancário
 ```php
 $params = [
